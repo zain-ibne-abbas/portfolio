@@ -75,7 +75,7 @@ export type Project = {
   kind: string
   period: string
   tags: string[]
-  cover?: { src: string; w: number; h: number }
+  cover?: { src: string; w: number; h: number; alt: string }
   overview: string
   problem: string
   objectives: string[]
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     kind: 'Machine learning · Simulation study',
     period: '2026',
     tags: ['Contextual bandits', 'LinUCB', 'Discrete-event simulation', 'IEEE-style paper'],
-    cover: fig('fig_latency_misses'),
+    cover: { ...fig('fig_latency_misses'), alt: 'Latency and deadline misses across eight scheduling scenarios' },
     overview:
       'Edge-cloud systems mix devices whose speed, network distance, energy cost, and availability differ by an order of magnitude. This project formulates task dispatch as a contextual multi-armed bandit solved with LinUCB, using a 13-feature context and a reward that balances latency, energy, queue delay, and deadline failure. It is evaluated in a discrete-event simulator of six edge, fog, and cloud nodes.',
     problem:
@@ -292,6 +292,57 @@ export const projects: Project[] = [
       { value: 'In dev', label: 'status' },
     ],
     links: [{ label: 'GitHub repository', href: 'https://github.com/zain-ibne-abbas/aasra-home-hub' }],
+  },
+  {
+    slug: 'pm25-network-calibration',
+    index: '04',
+    title: 'PM2.5 Network Calibration',
+    tagline: 'Can one reference station calibrate a network of low-cost air sensors when each location sees a different particle concentration?',
+    kind: 'Machine learning · Air quality research',
+    period: '2026',
+    tags: ['Sensor calibration', 'Online regression', 'Air quality'],
+    cover: { src: 'img/pm25/rmse-methods.png', w: 2145, h: 759, alt: 'Mean calibration error by method for co-located sensors and sensors exposed to different concentrations' },
+    overview: 'We tested how well a calibration learned beside a reference instrument transfers to other SPS30 particulate sensors. The benchmark uses chamber measurements of four aerosols, including wood smoke and road dust.',
+    problem: 'A reference sensor can report a large error simply because its location has more particles. Applying that same correction elsewhere can make a remote reading less accurate.',
+    objectives: [
+      'Compare calibration methods when the reference and remote sensors see different concentrations.',
+      'Test whether a calibration equation learned from readings available so far transfers across aerosols.',
+    ],
+    role: 'I co-authored the study and technical report with Dua Zainab.',
+    tech: ['Python', 'Linear regression', 'Random forests', 'Gradient boosting'],
+    outcome: 'Across 12 ordered aerosol transfer pairs in the concentration-decoupled benchmark, sharing the fitted calibration equation reduced mean RMSE from 170.7 to 17.6 µg/m³ compared with transferring the reference error.',
+    metrics: [
+      { value: '17.6', label: 'mean RMSE (µg/m³)', note: 'mapping transfer under different concentrations' },
+      { value: '12', label: 'aerosol transfer pairs' },
+    ],
+    visuals: [{ src: 'img/pm25/rmse-methods.png', w: 2145, h: 759, caption: 'Mean root mean squared error across the 12 transfer pairs. Lower values indicate more accurate concentration estimates.', wide: true }],
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/zain-ibne-abbas/pm25-network-calibration' },
+      { label: 'Technical report (PDF)', href: 'https://github.com/zain-ibne-abbas/pm25-network-calibration/blob/HEAD/paper/main.pdf' },
+    ],
+  },
+  {
+    slug: 'movie-data-manager',
+    index: '05',
+    title: 'Movie Data Manager',
+    tagline: 'A C++ command-line tool for finding films, exploring co-stars, and tracing the shortest connection between two titles.',
+    kind: 'Data structures · Team project',
+    period: 'Fall 2025',
+    tags: ['C++17', 'Graph traversal', 'Hash tables'],
+    overview: 'The application reads movie metadata from a CSV and builds two ways to explore the catalog. Search indexes answer questions about a title, actor, or genre. A graph connects films that share an actor or genre.',
+    problem: 'Looking up a film by title and finding how two films connect require different ways of organising the same records.',
+    objectives: [
+      'Implement the search indexes and graph using custom data structures.',
+      'Let users follow cast and genre connections from one film to the next.',
+    ],
+    role: 'I co-developed the application with Raheen Adeeb for our Data Structures course at FAST-NUCES Islamabad.',
+    tech: ['C++17', 'Binary search trees', 'Separate-chaining hash tables', 'Linked lists', 'Breadth-first search'],
+    outcome: 'In the bundled demo, Signal at Dawn and Waypoint Nine connect in two steps through Glass Horizon. The same application accepts the IMDb 5000 metadata file and indexes up to 1,999 cleaned records.',
+    metrics: [
+      { value: '5', label: 'search criteria', note: 'title, actor, genre, year, and minimum rating' },
+      { value: '2', label: 'project teammates' },
+    ],
+    links: [{ label: 'GitHub repository', href: 'https://github.com/zain-ibne-abbas/movie-data-manager' }],
   },
 ]
 

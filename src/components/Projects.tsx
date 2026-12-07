@@ -76,7 +76,7 @@ function TiltPlate({ project }: { project: Project }) {
               src={asset(project.cover.src)}
               width={project.cover.w}
               height={project.cover.h}
-              alt={`Results chart from ${project.title}: latency and deadline misses across eight scenarios`}
+              alt={project.cover.alt}
               loading="lazy"
               className="block h-auto w-full"
             />

@@ -78,7 +78,8 @@ function TiltPlate({ project }: { project: Project }) {
               height={project.cover.h}
               alt={project.cover.alt}
               loading="lazy"
-              className="block h-auto w-full"
+              style={{ aspectRatio: Math.max(project.cover.w / project.cover.h, 1200 / 690) }}
+              className="block h-auto w-full object-contain"
             />
           ) : (
             <TypeCard project={project} />

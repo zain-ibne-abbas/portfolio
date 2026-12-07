@@ -88,7 +88,7 @@ function TiltPlate({ project }: { project: Project }) {
           className="label absolute -bottom-9 left-0"
           style={{ transform: 'translateZ(30px)' }}
         >
-          {project.cover ? 'Figure from the paper' : project.kind}
+          {project.cover ? project.cover.caption ?? 'Figure from the paper' : project.kind}
         </p>
       </motion.div>
     </div>

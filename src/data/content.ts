@@ -75,7 +75,7 @@ export type Project = {
   kind: string
   period: string
   tags: string[]
-  cover?: { src: string; w: number; h: number; alt: string }
+  cover?: { src: string; w: number; h: number; alt: string; caption?: string }
   overview: string
   problem: string
   objectives: string[]
@@ -207,6 +207,7 @@ export const projects: Project[] = [
     slug: 'dastana-smart-glove',
     index: '02',
     title: 'Dastana: AI Smart Glove',
+    cover: { src: 'img/dastana/system.png', w: 1200, h: 690, alt: 'Raspberry Pi Zero 2 W runs scene description, face recognition, and YOLO obstacle detection with depth estimation', caption: 'Dastana system diagram' },
     tagline:
       'A wearable assistive glove for visually impaired users, running scene description, face recognition, and obstacle detection on a Raspberry Pi Zero 2 W.',
     kind: 'Computer vision · Embedded · Team project',
@@ -252,6 +253,7 @@ export const projects: Project[] = [
     slug: 'aasra-hostel-management',
     index: '03',
     title: 'Aasra: Hostel Management Platform',
+    cover: { src: 'img/aasra/hostel.png', w: 1024, h: 1024, alt: 'Cutaway illustration of a hostel with student rooms and residents at the entrance', caption: 'Artwork from the Aasra application' },
     tagline:
       'A full-stack platform that connects students and hostel owners in Pakistan, with a complete owner dashboard for rooms, payments, complaints, and notices.',
     kind: 'Full-stack web · Team project',
@@ -325,6 +327,7 @@ export const projects: Project[] = [
     slug: 'movie-data-manager',
     index: '05',
     title: 'Movie Data Manager',
+    cover: { src: 'img/movie/shortest-path.png', w: 1200, h: 690, alt: 'The movie graph connects Signal at Dawn to Waypoint Nine in two steps through Glass Horizon', caption: 'Shortest-path example from the bundled demo' },
     tagline: 'A C++ command-line tool for finding films, exploring co-stars, and tracing the shortest connection between two titles.',
     kind: 'Data structures · Team project',
     period: 'Fall 2025',

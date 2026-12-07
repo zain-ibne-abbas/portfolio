@@ -65,15 +65,20 @@ export default function Hero() {
       <button
         onClick={() => scrollToId('about')}
         aria-label="Scroll to About"
-        className="absolute bottom-8 left-1/2 hidden h-12 w-7 -translate-x-1/2 justify-center rounded-full border border-mist/60 pt-2 transition-colors hover:border-ember sm:flex"
+        className="group absolute bottom-6 left-1/2 grid size-12 -translate-x-1/2 place-items-center rounded-full border border-ember/50 bg-coal text-ember transition-colors hover:border-ember hover:bg-ember hover:text-ink"
       >
-        <span
+        <svg
           aria-hidden="true"
-          className="block text-xs text-bone"
-          style={{ animation: 'scroll-nudge 2s ease-in-out infinite' }}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-6 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5"
         >
-          ↓
-        </span>
+          <path d="M12 4v15m-6-6 6 6 6-6" />
+        </svg>
       </button>
     </section>
   )
